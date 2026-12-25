@@ -1,0 +1,67 @@
+name: Performance / Rendimiento
+description: Low frame rate, stutter, slow loading, or a version slower than the one before. / Pocos FPS, tirones, cargas lentas o una versión más lenta que la anterior.
+title: "[Performance] "
+labels: ["performance"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: AMD card / Tarjeta AMD
+      description: Tools > My PC says it. / La dice Herramientas > Mi PC.
+      placeholder: "Radeon RX 6700 XT, 12 GB"
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: AMD Software (Adrenalin) version / Versión de AMD Software (Adrenalin)
+      description: The same page says it, under Driver. / Está en la misma página, en Driver.
+      placeholder: "26.12.1"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Engine and launcher versions / Versiones del motor y del launcher
+      description: Library > Versions. / Biblioteca > Versiones.
+      placeholder: "Engine / Motor 1.0.0, launcher 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows, processor and memory / Windows, procesador y memoria
+      placeholder: "Windows 11, Ryzen 5 5600X, 16 GB"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Where does it slow down? / ¿Dónde va lento?
+      description: The place, how often, and since which version if you know it. / El sitio, cada cuánto, y desde qué versión si lo sabes.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings / Ajustes
+      description: As F10 shows them. / Como salen en F10.
+      placeholder: |
+        Resolution and frame rate limit / Resolución y límite de FPS:
+        Upscaler, its mode and FSR version / Escalador, modo y versión de FSR:
+        Frame generation and Anti-Lag 2 / Generación de fotogramas y Anti-Lag 2:
+        Ray tracing / Trazado de rayos:
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers / Números
+      description: From F9, a picture if you can. Say whether frame generation was on. / De F9, con una imagen si puedes. Di si la generación de fotogramas estaba activada.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / Registro
+      description: |
+        Drag here the ZIP made by Tools > Diagnostics > Create report. The launcher takes your user name, your PC's name and your folders out of it. Do not attach memory dumps, saved games or game files.
+        Arrastra aquí el ZIP que hace Herramientas > Diagnóstico > Crear informe. El launcher quita tu nombre de usuario, el del equipo y tus carpetas. No adjuntes volcados de memoria, partidas ni archivos del juego.

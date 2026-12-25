@@ -1,0 +1,71 @@
+name: How it went on my card / Cómo va en mi tarjeta
+description: You tried it, and it went well or badly. We have no Radeon card, so every one helps. / Lo has probado y ha ido bien o mal. No tenemos ninguna Radeon, así que cada una ayuda.
+title: "[Test] "
+labels: ["benchmark"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: AMD card / Tarjeta AMD
+      description: Tools > My PC says it. / La dice Herramientas > Mi PC.
+      placeholder: "Radeon RX 6700 XT, 12 GB"
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: AMD Software (Adrenalin) version / Versión de AMD Software (Adrenalin)
+      description: The same page says it, under Driver. / Está en la misma página, en Driver.
+      placeholder: "26.12.1"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Engine and launcher versions / Versiones del motor y del launcher
+      description: Library > Versions. / Biblioteca > Versiones.
+      placeholder: "Engine / Motor 1.0.0, launcher 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows, processor and memory / Windows, procesador y memoria
+      placeholder: "Windows 11, Ryzen 5 5600X, 16 GB"
+    validations:
+      required: true
+  - type: dropdown
+    id: reached
+    attributes:
+      label: How far did it get? / ¿Hasta dónde ha llegado?
+      options:
+        - It does not start / No arranca
+        - It starts, but does not get into the city / Arranca, pero no llega a la ciudad
+        - It can be played, with faults / Se puede jugar, con fallos
+        - It can be played well / Se puede jugar bien
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Settings / Ajustes
+      placeholder: |
+        Resolution and preset / Resolución y preset:
+        Upscaler, its mode and FSR version / Escalador, modo y versión de FSR:
+        Frame generation and ray tracing / Generación de fotogramas y trazado de rayos:
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What you saw and measured / Qué has visto y medido
+      description: How long you played, FPS from F9 or from the launcher's Benchmarks page, and anything that looked wrong. Leave out what you did not measure. / Cuánto has jugado, los FPS de F9 o de la página Benchmarks del launcher, y lo que se viera mal. No pongas lo que no hayas medido.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / Registro
+      description: |
+        Drag here the ZIP made by Tools > Diagnostics > Create report. The launcher takes your user name, your PC's name and your folders out of it. Do not attach memory dumps, saved games or game files.
+        Arrastra aquí el ZIP que hace Herramientas > Diagnóstico > Crear informe. El launcher quita tu nombre de usuario, el del equipo y tus carpetas. No adjuntes volcados de memoria, partidas ni archivos del juego.

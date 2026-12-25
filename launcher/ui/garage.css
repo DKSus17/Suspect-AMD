@@ -1,0 +1,207 @@
+/* SUSPECT garage. Photographs and wordmarks from the supplied 16:10 boards. */
+/* --u: one pixel of the drawings, which are 1536 by 1024. */
+:root{--gx:4.17vw;--foot:max(43px,6.25vh);--u:min(.0651vw,.09766vh);--gtext:clamp(15px,calc(21*var(--u)),46px);--gsub:clamp(13.5px,calc(18*var(--u)),40px);--gsmall:clamp(12.5px,calc(17*var(--u)),38px);--ghead:clamp(17px,calc(25*var(--u)),54px);--gline:#393939}
+body:not(.vs-play){background:#090909;color:#fafafa}
+body:not(.vs-play) .titlebar::after{background:#777}
+body:not(.vs-play) main{padding:0;overflow:hidden;scrollbar-gutter:auto}
+/* With a ground of its own: the titles are laid over it by their light alone. */
+body:not(.vs-play) main>.page{position:relative;height:100%;margin:0;max-width:none;animation:none;isolation:isolate;background:#090909}
+.g-art{position:absolute;inset:0 0 var(--foot) 46.9%;z-index:-1;overflow:hidden;pointer-events:none;animation:garage-in .32s ease-out both}
+/* The last rows of some of the pictures are a light line: they stay outside. */
+.g-art img{height:100.5%;width:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 22%)}
+@keyframes garage-in{from{opacity:.55}to{opacity:1}}
+.g-inner{position:absolute;top:4.8vh;bottom:calc(var(--foot) + 1.6vh);left:var(--gx);width:min(44.9vw,86vh);display:flex;flex-direction:column;align-items:stretch;min-height:0}
+.g-title{display:flex;align-items:center;margin:0 0 1.17vh -.4vw;padding:0;height:9.08vh;flex:none;letter-spacing:-.04em}
+.g-title img{height:100%;max-width:51vw;object-fit:contain;object-position:left;mask-image:linear-gradient(to right,#000 95%,#000 99%,transparent);pointer-events:none}
+.g-title span{display:inline-block;font:italic 1000 min(4.8vw,7.8vh)/1 'Arial Black','Segoe UI Black',sans-serif;transform:skewX(-14deg) scaleX(1.09);transform-origin:left center;text-transform:uppercase;white-space:nowrap;letter-spacing:-.06em;margin-left:.65vw}
+/* The foot of an A has no room of its own. */
+.g-title span.lean{margin-left:1.1vw}
+.g-tabs{display:flex;flex-wrap:wrap;align-items:stretch;flex:none;gap:0 calc(37*var(--u));margin-bottom:1.37vh;white-space:nowrap}
+.g-tabs button,.music-key{border:none;background:none;cursor:pointer;color:#c8c8cd;padding:0}
+.g-tabs button{position:relative;align-content:center;font:400 var(--gtext)/1.4 'Segoe UI',sans-serif;min-height:6.05vh;border-radius:0}
+.g-tabs button::before{content:"";position:absolute;inset:auto 0 max(1px,.2vh);height:max(2px,.29vh);background:var(--red-line);transform:scaleX(0);transform-origin:left;transition:transform .2s cubic-bezier(.22,.8,.25,1)}
+.g-tabs button[aria-current=page]{font-weight:650;color:white}
+.g-tabs button[aria-current=page]::before{transform:none}
+/* Five of them in one line. */
+.g-tabs:has(button:nth-child(5)){column-gap:calc(24*var(--u))}
+.g-tabs:has(button:nth-child(5)) button{font-size:clamp(13.5px,calc(19*var(--u)),42px)}
+.g-tabs button:hover,.music-key:hover{color:white}
+.g-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 .9vw 10px 5px;margin:0 calc(-.9vw - 6px) 0 -5px}
+/* The line under the tabs, as wide as the rows. */
+.g-tabs + .g-scroll{background:linear-gradient(#444,#444) 5px 0/calc(100% - 5px - .9vw - 6px) 1px no-repeat}
+.g-scroll::-webkit-scrollbar{width:6px;height:6px}
+.g-scroll::-webkit-scrollbar-track{background:transparent}
+.g-scroll::-webkit-scrollbar-thumb{background:#ffffff2b;border:0;border-radius:3px}
+.g-scroll::-webkit-scrollbar-thumb:hover{background:#ffffff5c}
+.g-scroll .stack{gap:0;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.g-scroll .stack>*{flex:none}
+.g-scroll .stack>:is(.callout,.vu-grid){margin-top:1.6vh}
+.g-scroll .panel{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;min-width:0}
+.g-scroll :is(.panel,.stack,.vu-grid,.o-rows) + .panel:not(.vu-card,:has(>h2:first-child)){margin-top:2.34vh}
+.g-scroll h2{color:white;font:650 var(--ghead)/1.33 'Segoe UI',sans-serif;margin:2.34vh 0 .68vh}
+.g-scroll .spread>h2{margin:0}
+/* What a page has of rows: a line under each, and nothing else. */
+.g-scroll .opt,.g-row{border:0;border-bottom:1px solid var(--gline);border-radius:0;min-height:6.35vh;padding:.98vh 0;line-height:1.33;font-size:var(--gtext);font-weight:500}
+.g-scroll .opt{background:none;gap:.45rem calc(13*var(--u));grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.g-scroll .opt:has(.hint){min-height:7.8vh}
+.g-scroll .opt .name{font-weight:500}
+.g-scroll .opt .hint{font-size:var(--gsmall);line-height:1.45;color:#b9b9be;font-weight:400;margin-top:.39vh}
+.g-scroll :is(.note,.sub){font-size:var(--gsub);color:#b9b9be;line-height:1.45;font-weight:400}
+.g-scroll .panel>.sub{margin:.78vh 0 1.37vh}
+.g-scroll .note{font-size:var(--gsmall)}
+.g-scroll :is(.opt .hint,.panel>.sub,.note){max-width:none}
+.g-scroll :is(.hint,.sub,.note,.checks li){text-wrap:pretty}
+.g-scroll .opt .name:before{display:none}
+.g-scroll .opt>:is(.seg,select){max-width:26vw;justify-self:end}
+.g-scroll .opt>.seg{flex-wrap:wrap}
+.g-scroll .opt:has(.seg button:nth-child(4)){grid-template-columns:1fr}
+.g-scroll .opt:has(.seg button:nth-child(4))>.seg{justify-self:start;max-width:100%}
+/* A list in a row has no box: its words end where the row does. */
+.g-scroll .opt>select:not([multiple]):not([size]){font-size:.95em;font-weight:500;background:transparent;border-color:transparent;padding-inline:.36em;margin-inline-end:-.36em;height:auto;min-height:1.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-scroll .opt>select:not([multiple]):not([size]):is(:hover,:focus-visible){background:#ffffff13}
+.g-scroll .opt>.o-control>select:not([multiple]):not([size]){white-space:nowrap;font-size:.95em;font-weight:500;background:transparent;border-color:transparent;padding-inline:.36em;margin-inline-end:-.36em}
+.g-scroll .opt>.o-control>select:not([multiple]):not([size]):is(:hover,:focus-visible){background:#ffffff13}
+.g-scroll .opt :is(input[type=text],input[type=number]){font-size:.86em;font-weight:400}
+.g-scroll .vf-provider .opt{grid-template-columns:1fr}
+.g-scroll .vf-provider .opt>.seg{justify-self:start;max-width:100%}
+.g-scroll .vf-provider h2{margin-top:0}
+/* The buttons: filled, the one that does what the page is for; with an edge, one of a row; plain words, the rest. */
+.g-scroll .btn{color:#fff;min-height:var(--tall);white-space:normal;height:auto;padding:.4em 1.06em;font-size:var(--gsmall);font-weight:600;border-radius:calc(9*var(--u));background:#222225;border-color:#454545;max-width:100%;line-height:1.3;justify-content:center}
+.g-scroll .btn:hover:not(:disabled){background:#2c2c30;border-color:#5c5c60}
+.g-scroll .btn.primary{background:var(--red);color:var(--on-red);border-color:transparent;font-weight:650;font-size:clamp(14px,calc(18*var(--u)),40px);padding:.4em 1.2em;min-height:clamp(34px,5.2vh,110px)}
+.g-scroll .btn.primary:hover:not(:disabled){background:var(--red-over)}
+/* Without a box there is no room around it: its text starts and ends where the rest of the page does. */
+.g-scroll .btn.quiet{color:white;padding-inline:0;background:none;border-inline-width:0;border-color:transparent;font-size:var(--gsub)}
+.g-scroll .btn.quiet:hover:not(:disabled){color:var(--red-text);background:none}
+.g-scroll .btn.quiet.danger:hover:not(:disabled){color:var(--bad);border-color:transparent}
+.g-scroll .btn.danger:hover:not(:disabled){border-color:var(--bad)}
+/* A word that leads somewhere else. */
+.g-goes{display:inline-flex;align-items:center;gap:.45em;padding:.2em 0;border:0;background:none;color:#fff;font:600 var(--gsub)/1.3 'Segoe UI',sans-serif;text-align:end;cursor:pointer}
+.g-goes i{font-style:normal;color:var(--red-text)}
+.g-goes:hover:not(:disabled){color:var(--red-text)}
+.g-goes svg{width:1.3em;height:1.3em;flex:none;fill:currentColor;stroke:none}
+html[dir=rtl] .g-goes i{transform:scaleX(-1)}
+.g-scroll .said{font-size:clamp(14px,calc(19*var(--u)),42px);font-weight:600;color:#eee;text-align:end}
+.g-scroll .said.note{font-weight:400;color:#b9b9be}
+.g-scroll kbd{border:1px solid #444;background:#1c1c1e;border-radius:calc(7*var(--u));min-width:3.3em;padding:.3em .82em;text-align:center;font:600 var(--gsmall)/1.35 'Segoe UI',sans-serif}
+.g-scroll .g-meter{margin-top:2.64vh}
+.g-scroll .g-meter .meter{margin:1.07vh 0 1.56vh}
+.g-scroll .g-meter .note{font-size:var(--gsub);color:#ccc}
+.g-scroll .g-checks{margin:0;padding:1.4vh 0;border-bottom:1px solid var(--gline);font-size:var(--gsmall)}
+.g-scroll .row-flex{column-gap:clamp(14px,1.35vw,24px)}
+.g-scroll td>.btn+.btn{margin-inline-start:clamp(14px,1.35vw,24px)}
+.g-scroll :is(td,th):last-child{padding-inline-end:0}
+.g-scroll :is(td,th).r + :is(td,th):not(.r){padding-inline-start:clamp(8px,.9vw,18px)}
+@media(max-width:1160px){html[data-vs-page=diag] tr:has(>:nth-child(7))>:nth-child(3){display:none}}
+.g-scroll .cards,.g-scroll .vu-grid,.g-scroll .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Each size beside its own title. */
+.g-scroll .cols .spread{justify-content:flex-start;gap:12px}
+.g-scroll .panel.vu-card{border:1px solid var(--gline);border-radius:12px;padding:14px 16px;margin:0;background:#121212b8}
+.g-scroll>.row-flex{margin-bottom:2vh}
+.g-scroll .spread,.g-scroll .row-flex{flex-wrap:wrap}
+.g-scroll .spread>*{min-width:0;max-width:100%}
+.g-scroll input:not([type=checkbox]),.g-scroll pre{max-width:100%}
+.g-scroll .facts{max-width:none!important;font-size:var(--gsmall)}
+.g-scroll{font-size:var(--gsub)}
+.g-scroll table{font-size:var(--gsmall)}
+.g-scroll th{font-size:inherit}
+.g-scroll td:first-child{font-size:var(--gsub)}
+.g-scroll td.r,.g-scroll tr.pick td:nth-child(2){white-space:nowrap}
+.g-scroll tr:first-child>th{position:sticky;top:0;background:#090909;z-index:1}
+.g-scroll .tw{overflow:auto;padding-inline-end:2px;margin-inline-end:-2px}
+.g-scroll .tw::-webkit-scrollbar{width:6px;height:6px}
+.g-scroll .tw::-webkit-scrollbar-thumb{background:#ffffff2b;border:0;border-radius:3px}
+.g-row{display:flex;align-items:center;justify-content:space-between;gap:calc(13*var(--u))}
+.g-row>span{min-width:0;flex-shrink:0;max-width:54%}
+.g-row>select:not([multiple]){font-family:inherit;font-size:.95em;font-weight:500;color:white;background:transparent;box-shadow:none;border:0;min-height:0;height:auto;padding:.3em .36em;min-width:0;max-width:55%;border-radius:5px;text-align:end;cursor:pointer;text-overflow:ellipsis;justify-content:flex-end}
+.g-row>select:not([multiple]):hover,.g-row>select:not([multiple]):focus-visible{background:#ffffff13;color:var(--red-text)}
+.g-row option{color:white;background:#161616;text-align:start}
+.g-row small{display:block;margin-top:.39vh;font-size:var(--gsmall);line-height:1.45;color:#b9b9be;font-weight:400}
+.g-row:has(small)>span{max-width:none;flex:1}
+.g-scroll h2 + .sub{margin:.78vh 0 1.37vh}
+.g-notes{font-size:var(--gsmall);line-height:1.45;color:#b9b9be}
+.g-notes:not(:empty){padding-top:1.2vh}
+.g-actions{display:flex;flex-wrap:wrap;gap:10px calc(26*var(--u));align-items:center;margin-top:2.34vh}
+.g-more{margin-top:2.44vh}
+/* A section that opens: a line over it, the arrow before its title, and it unfolds. */
+.g-scroll{interpolate-size:allow-keywords}
+.g-scroll details>summary{display:flex;align-items:center;gap:.55em;list-style:none;cursor:pointer;border-radius:6px;color:#fafafa;transition:color .15s}
+.g-scroll details>summary::-webkit-details-marker{display:none}
+.g-scroll details>summary::before{content:"";flex:none;width:.42em;height:.62em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);transition:transform .22s cubic-bezier(.22,.8,.25,1)}
+html[dir=rtl] .g-scroll details>summary::before{transform:scaleX(-1)}
+html .g-scroll details[open]>summary::before{transform:rotate(90deg)}
+.g-scroll details>summary:hover{color:var(--red-text)}
+.g-scroll details::details-content{block-size:0;overflow:clip;overflow-clip-margin:3px;opacity:0;transition:block-size .24s cubic-bezier(.22,.8,.25,1),opacity .2s ease,content-visibility .24s allow-discrete}
+.g-scroll details[open]::details-content{block-size:auto;opacity:1}
+.g-scroll .g-more>summary{line-height:1.33;padding:1.46vh 0;border-top:1px solid #444;border-radius:0;font-size:clamp(15px,calc(20*var(--u)),44px);font-weight:400}
+.g-more>.note{margin:.4vh 0 0}
+/* The two lists of the page line up. */
+html[data-vs-page=saves] td:first-child{width:34%}
+html[data-vs-page=saves] td:last-child{width:1%;white-space:nowrap}
+html[data-vs-page=saves] td>.btn{white-space:nowrap}
+html[data-vs-page=saves] td:nth-child(2){white-space:nowrap}
+body:not(.vs-play) .vs-footer{height:var(--foot);bottom:0;padding:0;min-height:0;background:#090909;border-color:#888}
+.titlebar .music-key{flex:none}
+.music-key svg{width:clamp(18px,1.6vw,32px)}
+.titlebar .music-key.listening{color:var(--red-text)}
+#music-box{position:fixed;right:9vw;top:calc(var(--bar) + 5px);width:min(max(414px,31.4vw),90vw);font-size:clamp(14px,1.06vw,20px);border:1px solid #444;border-radius:14px;background:#131313;box-shadow:0 14px 45px #000b;padding:16px;z-index:60}
+#music-box[hidden]{display:none}
+#music-box .track-head b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#music-box input[type=range]{cursor:pointer;width:62%;height:4px;margin:0;accent-color:var(--red)}
+#music-box .loud input[type=range]{flex:1;width:auto;min-width:0}
+#music-box .loud output{min-width:3.1em;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+#music-box .step{flex:none;width:1.9em;height:1.9em;padding:0;border:1px solid #3d3d3d;border-radius:8px;background:#1e1e1e;color:var(--red-text);font-family:inherit;font-size:1.05em;font-weight:700;line-height:1;cursor:pointer}
+#music-box .step:hover{border-color:var(--red-text);background:#272727}
+#music-box input[type=text]{width:5.6em;padding:4px 8px;text-align:end;font-variant-numeric:tabular-nums}
+#music-box .note{margin:0 0 10px}
+#music-box .track-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(15px,1.06vw,20px);margin-bottom:8px}
+#music-box .btn{color:var(--red-text)}
+#music-box .btn.quiet{padding-inline:0;padding-block:3px;border-inline-width:0;background:none}
+#music-box .btn.quiet:hover{color:#fff}
+#music-box .row-flex{gap:20px}
+@media (max-aspect-ratio:7/5){.g-inner{width:55vw}.g-art{left:52%}.g-art img{mask-image:linear-gradient(to right,transparent,#000 40%)}.g-title img{max-width:57vw}}
+@media(max-width:1160px){.g-scroll :is(td,th):not(:last-child){padding-inline-end:8px}.g-scroll .vu-grid,.g-scroll .cols{grid-template-columns:1fr}.g-scroll .opt:has(.seg){grid-template-columns:1fr}.g-scroll .opt>.seg{max-width:100%;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.g-art{animation:none}.g-scroll details::details-content,.g-scroll details>summary::before,.g-tabs button::before{transition:none}}
+
+.g-title img{mask-image:none;transform-origin:left center}
+.g-range{display:flex;align-items:center;justify-content:flex-end;gap:calc(14*var(--u));justify-self:end}
+.g-range input[type=range]{cursor:pointer;width:calc(162*var(--u));min-width:120px;accent-color:var(--red-line)}
+/* The system draws a slider of one height: on a big window it is enlarged. */
+@media(min-width:2200px) and (min-height:1200px){.g-range input[type=range]{zoom:1.4;width:calc(162*var(--u)/1.4)}}
+.g-range output{flex:none;white-space:nowrap;min-width:3.2em;font-size:.9em;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
+.g-row>select:not([multiple]){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-scroll{padding-bottom:2px}
+#toasts{bottom:calc(var(--foot) + 10px);right:var(--end)}
+
+.g-title{mix-blend-mode:lighten}
+.g-title img{filter:contrast(1.7) brightness(1.02) contrast(.97)}
+.g-scroll .g-row>select:not([multiple]){max-width:56%}
+.g-scroll .g-row>select:not([multiple]):focus-visible{outline:2px solid var(--red-text)}
+.g-scroll .g-row>select:not([multiple]) option{white-space:normal}
+.g-scroll .g-row .switch{flex-shrink:0}
+.g-scroll .opt .seg button{white-space:normal}
+html[dir=rtl] .g-inner{direction:rtl}
+html[dir=rtl] .g-title{margin-inline:-.75vw 0}
+html[dir=rtl] .g-title span{transform-origin:right center;margin-inline:.65vw 0}
+
+/* The arrows of the lists end where the rows do. */
+.g-scroll .g-row>select:not([multiple]){margin-inline-end:-.36em}
+/* The pictures of the titles, each with its own room around the letters. */
+.g-title img[src$="title-diag.jpg"]{margin-left:-.75vw}
+.g-title img[src$="title-saves.jpg"]{transform:translateX(.88vh)}
+.g-title img[src$="title-settings.jpg"]{transform:translateX(.5vh) scale(.975)}
+.g-title img[src$="title-graphics.jpg"]{transform:translateX(.2vh) scale(.943)}
+.g-title img[src*=performance]{transform:translateX(.4vh) scale(.874);clip-path:polygon(0 0,100% 0,100% 55%,98.7% 55%,98.7% 100%,0 100%)}
+.g-scroll .card{display:flex;flex-direction:column;justify-content:flex-start}
+.g-scroll .panel>.note + .seg{margin-top:12px}
+.g-scroll .tag{font-size:clamp(12px,calc(15*var(--u)),33px);font-weight:400}
+.g-scroll .name .tag{margin-inline-start:4px;vertical-align:.08em}
+.g-scroll td>.tag:not(:first-child):not(bdi + .tag){margin-inline-start:4px}
+.g-scroll .vu-updates .vu-target{font-size:var(--gtext)}
+/* Lists, boxes and the buttons side by side are as tall as any other button. */
+.g-scroll{--tall:clamp(30px,4.4vh,95px)}
+.g-scroll :is(select:not([multiple]),input[type=text],input[type=number]):not(.g-row *,.opt *){height:var(--tall);padding-block:0}
+.g-scroll .seg button{font-size:var(--gsmall);font-weight:500;color:#fafafa}
+.g-scroll .seg button[aria-pressed=true]{font-weight:600}
+.g-scroll .seg[data-motion] button{line-height:1.3;padding:max(2px,.59vh) calc(15*var(--u))}
+.g-scroll .form select:not([multiple]):not([size]){width:100%;inline-size:100%}

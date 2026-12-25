@@ -1,0 +1,11 @@
+{
+ "about": "Switches of this engine that are on by default and change no picture by their own notes: each run of the mixed plan turns some of them off, so 'better' for one means better without it. Read from the source, never measured here. Every one is read once at start. 'source' is where, from engine\\.",
+ "switches": [
+  {"name": "SUSPECT_OPT_FENCE_WAIT", "value": 0, "source": "apps/suspect/src/hooks.rs:18",
+   "why": "With it the game's threads sleep while they wait for the card; without it they spin. A freed processor thread matters more with six cores."},
+  {"name": "SUSPECT_ASYNC_RESIDENT", "value": 0, "source": "crates/suspect-gpu/src/perf_flags.rs:57",
+   "why": "With it new textures are brought into the card by its paging queue and the game's thread does not wait. For cards that fill up, and for the fast flight."},
+  {"name": "SUSPECT_RESIDENCY_PRIORITY", "value": 0, "source": "crates/suspect-gpu/src/residency_priority.rs:139",
+   "why": "Tells Windows what to keep in the card when it fills."}
+ ]
+}

@@ -1,0 +1,139 @@
+# The numbers in the codes that begin with VR1. Once released, these lines stay true: ids, words and starting points
+# are only added. Written with src/share/table.rs, whose first lines have the command.
+row | 1 | graphics.upscaler_mode | Look | quality | balanced, perf, native, ultra-quality, 70%, ultra-perf, quality
+row | 2 | graphics.upscaler | Look | fsr | off, xess, fsr
+row | 3 | graphics.fg_multiplier | Look | off | 2x, 4x, 3x, 6x, off
+row | 4 | suspect.ray_tracing | Look | full | lite, off, full
+row | 5 | graphics.texture_detail | Look | full | 1 level down, 2 levels down, full
+row | 6 | suspect.fps_mode | Look | off | on, max, off
+row | 7 | suspect.draw_scale | Look | 100% | 80%, 60%, 125%, 50%, 70%, 150%, 90%, 20%, 30%, 40%, 100%
+row | 8 | graphics.motion_blur | Look | on | off, on
+row | 9 | suspect.crowd_density | Look | 100% | 75%, 50%, 65%, 25%, 85%, 40%, 0%, 10%, 125%, 150%, 35%, 60%, 100%
+row | 10 | suspect.traffic_density | Look | 100% | 75%, 50%, 65%, 25%, 85%, 40%, 0%, 10%, 125%, 150%, 35%, 60%, 100%
+row | 11 | graphics.vignette | Look | on | off, on
+row | 12 | graphics.depth_of_field | Look | on | off, on
+row | 13 | graphics.sharpening | Look | 0 | 0.3, 0.2, 0.5, 0.4, 0.1, 0.6, 0.7, 0.8, 0.9, 1, 0
+row | 14 | graphics.fg_backend | Look | auto | off, fsr, xess, mvfg, auto
+row | 15 | suspect.host_ray_tracing | Look | hardware | off, hardware
+row | 16 | suspect.dark_edges | Look | default | off, on, default
+row | 17 | graphics.aim_vignette | Look | on | off, on
+row | 18 | suspect.anisotropy | Look | default | 16x, 8x, 4x, 2x, default
+row | 19 | suspect.picture_mode | Look | custom | series-s-upscaled, series-s, 1080p-to-1440p, 1080p-upscaled, native-1440p, series-x, ps5-pro, custom
+row | 20 | meta.console | Look | series-x | series-s, series-x
+row | 21 | graphics.heatwave | Look | on | off, on
+row | 22 | graphics.texture_bias | Look | auto | 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, auto
+row | 23 | suspect.monitor | Monitor | off | compact, advanced, off
+row | 24 | graphics.directional_shadow_quality | Look | default | low, medium, high, ultra, default
+row | 25 | graphics.local_shadow_quality | Look | default | low, medium, high, ultra, default
+row | 26 | graphics.reflection_quality | Look | default | low, medium, high, ultra, default
+row | 27 | graphics.volumetrics_quality | Look | default | low, medium, high, ultra, default
+row | 28 | graphics.water_quality | Look | default | low, medium, high, ultra, default
+row | 29 | graphics.soft_shadows | Look | default | low, medium, high, ultra, default
+row | 30 | graphics.lod_scale | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 31 | graphics.sharpen_mode | Look | cas | rcas, cas
+row | 32 | graphics.motion_blur_scale | Look | 1 | 0.25, 0.5, 0.75, 1.5, 2, 1
+row | 33 | graphics.taa | Look | default | 0, 1, 2, default
+row | 34 | graphics.scaling_mode | Look | default | 1/1, 1/2, 2/3, 3/4, 4/5, 5/6, 7/8, 9/10, 11/12, 14/15, 29/30, default
+row | 35 | suspect.monitor_corner | Monitor | top-left | top-right, bottom-left, bottom-right, top-left
+row | 36 | suspect.monitor_scale | Monitor | 100% | 75%, 125%, 150%, 200%, 100%
+row | 37 | suspect.monitor_opacity | Monitor | 85% | 50%, 60%, 70%, 95%, 100%, 40%, 45%, 55%, 65%, 75%, 80%, 90%, 85%
+row | 38 | graphics.game.hud_scale | Hud | default | 50%, 75%, 100%, 125%, 150%, default
+row | 39 | graphics.game.hud_placement | Hud | default | centered, screen edges, default
+row | 40 | graphics.aniso_16 | Look | on | off, on
+row | 41 | graphics.hair_tile_shadows | Look | on | off, on
+row | 42 | graphics.motion_blur_limit | Look | 16 | 4, 8, 12, 24, 32, 16
+row | 43 | graphics.rt_gi_ultra | Look | off | on, off
+row | 44 | graphics.weather_fix | Look | on | off, on
+row | 45 | graphics.rain_fix | Look | on | off, on
+row | 46 | graphics.water_disturber_order | Look | on | off, on
+row | 47 | raw_block.ambient_lighting_quality | Look | default | low, medium, high, ultra, default
+row | 48 | raw_block.global_illumination_quality | Look | default | low, medium, high, ultra, default
+row | 49 | raw_block.lighting_quality | Look | default | low, medium, high, ultra, default
+row | 50 | raw_block.mirror_quality | Look | default | low, medium, high, ultra, default
+row | 51 | raw_block.particle_quality | Look | default | low, medium, high, ultra, default
+row | 52 | raw_block.subsurface_scatter_quality | Look | default | low, medium, high, ultra, default
+row | 53 | raw_block.tessellation | Look | default | low, medium, high, ultra, default
+row | 54 | raw_block.texture_quality | Look | default | low, medium, high, ultra, default
+row | 55 | raw_block.async_compute_enabled | Look | default | off, on, default
+row | 56 | raw_block.alpha_transmission | Look | default | low, medium, high, ultra, default
+row | 57 | raw_block.bvh_quality | Look | default | low, medium, high, ultra, default
+row | 58 | raw_block.damage_models_enabled | Look | default | off, on, default
+row | 59 | raw_block.decal_quality | Look | default | low, medium, high, ultra, default
+row | 60 | raw_block.decoration_resolution_shift | Look | default | 0, 1, 2, 3, default
+row | 61 | raw_block.deepsurface_quality | Look | default | low, medium, high, ultra, default
+row | 62 | raw_block.directional_screen_space_shadow_quality | Look | default | 0, 1, 2, 3, default
+row | 63 | raw_block.fur_display_quality | Look | default | low, medium, high, ultra, default
+row | 64 | raw_block.grass_lod | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 65 | raw_block.hair_gpu_memory_budget | Look | default | low, medium, high, ultra, default
+row | 66 | raw_block.hair_simulation_quality | Look | default | low, medium, high, ultra, default
+row | 67 | raw_block.tex_lod_scale_global | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 68 | raw_block.tex_lod_scale_mat_high | Look | default | 0.0625, 0.125, 0.1875, 0.25, 0.375, 0.5, 1, default
+row | 69 | raw_block.tex_lod_scale_mat_med | Look | default | 0.125, 0.25, 0.375, 0.5, 0.75, 1, 2, default
+row | 70 | raw_block.tex_lod_scale_mat_low | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 71 | raw_block.tex_lod_scale_buildings | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 72 | raw_block.tex_lod_scale_objects | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 73 | raw_block.tex_lod_scale_hd | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 74 | raw_block.tex_lod_scale_orphan_hd | Look | default | 0.25, 0.5, 0.75, 1, 1.5, 2, 4, default
+row | 75 | raw_block.tex_lod_scale_lod | Look | default | 0.5, 1, 1.5, 2, 3, 4, 8, default
+row | 76 | raw_block.tex_lod_scale_slod1 | Look | default | 1, 2, 3, 4, 6, 8, 16, default
+row | 77 | raw_block.tex_lod_scale_slod2 | Look | default | 2, 4, 6, 8, 12, 16, 32, default
+row | 78 | raw_block.tex_lod_scale_slod3 | Look | default | 4, 8, 12, 16, 24, 32, 64, default
+row | 79 | raw_block.tex_lod_scale_slod4 | Look | default | 8, 16, 24, 32, 48, 64, 128, default
+row | 80 | raw_block.small_cull_threshold | Look | default | 0, 0.5, 1, 2, 4, default
+row | 81 | raw_block.max_tex_upgrades_per_frame | Look | default | 1, 2, 5, 10, 20, 40, default
+row | 82 | raw_block.texture_streaming_quality | Look | default | low, medium, high, ultra, default
+row | 83 | raw_block.lens_flares_screen_res_div_exponent | Look | default | 0, 1, 2, 3, 4, default
+row | 84 | raw_block.particle_lighting_quality | Look | default | low, medium, high, ultra, default
+row | 85 | raw_block.ped_max_texture_quality | Look | default | low, medium, high, ultra, default
+row | 86 | raw_block.ped_prop_max_texture_quality | Look | default | low, medium, high, ultra, default
+row | 87 | raw_block.pom_quality | Look | default | low, medium, high, ultra, default
+row | 88 | raw_block.rt_directional_shadows | Look | default | low, medium, high, ultra, default
+row | 89 | raw_block.rt_local_shadows | Look | default | low, medium, high, ultra, default
+row | 90 | raw_block.rt_lod_light_shadows | Look | default | off, on, default
+row | 91 | raw_block.rt_dynamic_shadows | Look | default | off, on, default
+row | 92 | raw_block.shadow_alpha_shadow_quality | Look | default | low, medium, high, ultra, default
+row | 93 | raw_block.shadow_alpha_tinted_shadows | Look | default | off, on, default
+row | 94 | raw_block.shadow_grass_shadows | Look | default | low, medium, high, ultra, default
+row | 95 | raw_block.shadow_long_shadows | Look | default | off, on, default
+row | 96 | raw_block.shadow_particle_shadows | Look | default | off, on, default
+row | 97 | raw_block.ssro_sample_count | Look | default | 1, 2, 4, 8, default
+row | 98 | raw_block.transfer_queues_enabled | Look | default | off, on, default
+row | 99 | raw_block.tree_quality | Look | default | low, medium, high, ultra, default
+row | 100 | raw_block.imposter_quality | Look | default | low, medium, high, ultra, default
+row | 101 | raw_block.vehicle_lod_bias | Look | default | -1, -0.5, 0, 0.5, 1, default
+row | 102 | raw_block.vehicle_max_texture_quality | Look | default | low, medium, high, ultra, default
+row | 103 | raw_block.vehicle_hd_count | Look | default | 0, 1, 2, 3, 4, 6, 8, default
+row | 104 | raw_block.volumetrics_lighting_quality | Look | default | low, medium, high, ultra, default
+row | 105 | raw_block.volumetrics_raymarch_quality | Look | default | low, medium, high, ultra, default
+row | 106 | raw_block.volumetrics_raymarch_resolution_unclamped | Look | default | off, on, default
+row | 107 | raw_block.water_lighting_quality | Look | default | low, medium, high, ultra, default
+row | 108 | raw_block.water_reflection_res_x | Look | default | 256, 512, 1024, 2048, default
+row | 109 | raw_block.water_reflection_res_y | Look | default | 128, 256, 512, 1024, default
+row | 110 | raw_block.water_reflection_ssr | Look | default | off, on, default
+row | 111 | raw_block.water_simulation_quality | Look | default | low, medium, high, ultra, default
+row | 112 | raw_block.water_surface_wave_sim_quality | Look | default | low, medium, high, ultra, default
+row | 113 | raw_block.water_tessellation_quality | Look | default | low, medium, high, ultra, default
+row | 114 | raw_block.weapon_max_texture_quality | Look | default | low, medium, high, ultra, default
+row | 115 | raw_block.world_height_shadow_quality | Look | default | 0, 1, 2, 3, default
+row | 116 | raw_block.map_msaa | Look | default | off, on, default
+row | 117 | raw_block.vrs_enabled | Look | default | off, on, default
+row | 118 | raw_block.timecycle_quality | Look | default | low, medium, high, ultra, default
+row | 119 | raw_block.manual_mip_bias | Look | default | -2, -1, -0.5, 0, 0.5, 1, default
+start | 0 | defaults | -
+start | 1 | ps5_pro | 1=balanced, 24=high, 25=medium, 26=high, 27=high, 28=high, 29=high, 48=high, 49=high, 50=high, 51=high, 52=high, 53=high, 54=high, 55=off, 57=ultra, 58=on, 59=high, 60=0, 61=high, 62=2, 63=high, 65=high, 66=high, 81=20, 82=high, 85=ultra, 86=ultra, 87=high, 88=low, 90=on, 91=on, 92=high, 93=on, 94=high, 95=on, 96=on, 102=ultra, 103=2, 104=medium, 107=high, 111=high, 112=high, 114=high, 116=on, 117=off, 118=medium
+start | 2 | series_x | -
+start | 3 | series_s | 1=balanced, 20=series-s
+start | 4 | low_spec_8gb | 20=series-s
+start | 5 | high_end_pc | 1=balanced, 24=ultra, 25=ultra, 26=ultra, 27=ultra, 28=high, 29=ultra, 48=high, 49=ultra, 50=ultra, 51=ultra, 52=ultra, 53=ultra, 54=ultra, 55=off, 57=ultra, 58=on, 59=ultra, 60=0, 61=high, 62=3, 63=ultra, 65=ultra, 66=ultra, 67=4, 68=1, 69=2, 70=2, 71=2, 72=2, 73=4, 74=4, 75=8, 76=16, 77=32, 78=64, 79=128, 81=40, 82=ultra, 85=ultra, 86=ultra, 87=ultra, 88=low, 90=on, 91=on, 92=high, 93=on, 94=ultra, 95=on, 96=on, 97=8, 101=-0.5, 102=ultra, 103=8, 104=ultra, 107=ultra, 111=ultra, 112=ultra, 113=ultra, 114=ultra, 116=on, 117=off, 118=ultra
+start | 6 | best_picture | 24=high, 25=medium, 26=high, 29=high, 47=high, 48=high, 49=high, 50=high, 51=high, 52=high, 53=high, 57=high, 58=on, 59=high, 60=0, 61=high, 62=2, 63=high, 65=high, 66=high, 81=20, 82=high, 84=medium, 86=ultra, 88=low, 90=on, 91=on, 92=high, 93=on, 94=high, 96=on, 99=high, 100=high, 102=ultra, 103=2, 104=high, 105=high, 106=off, 107=high, 111=high, 112=high, 113=high, 114=high, 117=off, 118=high
+start | 7 | best_picture_10gb | 24=ultra, 25=ultra, 26=ultra, 29=ultra, 47=ultra, 48=high, 49=ultra, 50=ultra, 51=ultra, 52=ultra, 53=ultra, 57=ultra, 58=on, 59=ultra, 60=0, 61=high, 62=3, 63=ultra, 65=ultra, 66=ultra, 68=0.5, 69=1, 70=2, 71=2, 72=2, 73=2, 74=2, 75=4, 76=8, 77=16, 78=32, 79=64, 81=40, 82=ultra, 84=high, 86=ultra, 88=low, 90=on, 91=on, 92=high, 93=on, 94=ultra, 96=on, 99=ultra, 100=ultra, 101=-0.5, 102=ultra, 103=4, 104=ultra, 105=ultra, 106=off, 107=ultra, 111=ultra, 112=ultra, 113=ultra, 114=ultra, 117=off, 118=ultra
+start | 8 | best_picture_16gb | 24=ultra, 25=ultra, 26=ultra, 29=ultra, 43=on, 47=ultra, 48=ultra, 49=ultra, 50=ultra, 51=ultra, 52=ultra, 53=ultra, 57=ultra, 58=on, 59=ultra, 60=0, 61=high, 62=3, 63=ultra, 65=ultra, 66=ultra, 68=1, 69=2, 70=4, 71=4, 72=4, 73=4, 74=4, 75=8, 76=16, 77=32, 78=64, 79=128, 81=40, 82=ultra, 84=ultra, 86=ultra, 88=low, 90=on, 91=on, 92=high, 93=on, 94=ultra, 96=on, 99=ultra, 100=ultra, 101=-0.5, 102=ultra, 103=8, 104=ultra, 105=ultra, 106=off, 107=ultra, 111=ultra, 112=ultra, 113=ultra, 114=ultra, 117=off, 118=ultra
+start | 9 | series-s-upscaled | 19=series-s-upscaled, 20=series-s
+start | 10 | series-s | 2=off, 19=series-s, 20=series-s
+start | 11 | 1080p-to-1440p | 2=off, 19=1080p-to-1440p, 34=3/4
+start | 12 | 1080p-upscaled | 1=ultra-quality, 19=1080p-upscaled
+start | 13 | native-1440p | 2=off, 19=native-1440p, 34=1/1
+start | 14 | series-x | 2=off, 19=series-x
+start | 15 | ps5-pro | 19=ps5-pro, 48=high, 57=ultra, 88=high, 89=high, 90=on, 92=high
+clear | 4 | 0, 1 | 88, 89, 90, 91, 57
+clear | 6 | 0, 1 | 25, 26, 50

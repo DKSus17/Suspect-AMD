@@ -1,0 +1,93 @@
+{
+  "about": "The runtime files of other makers that go beside victory-suspect.exe, each as its maker publishes it. scripts/package-engine.ps1 takes no other file under these names, and says which ones are missing. Paths are from the program's folder.",
+  "files": [
+    {
+      "file": "D3D12/D3D12Core.dll",
+      "product": "Microsoft DirectX Agility SDK",
+      "version": "1.620.2",
+      "size": 4874024,
+      "sha256": "70a6d47d335b4a15180544c01a35b84474522a369dc582d85fe057313a3aeaa0",
+      "source": "https://www.nuget.org/packages/Microsoft.Direct3D.D3D12/1.620.2",
+      "inside": "build/native/bin/x64/D3D12Core.dll",
+      "licence": "DirectX-Agility-SDK-LICENSE.txt",
+      "without": "Direct3D 12 makes no device: the game does not start"
+    },
+    {
+      "file": "SDL3.dll",
+      "product": "SDL",
+      "version": "3.4.22",
+      "size": 2876416,
+      "sha256": "6cffcf8abea2d0368ac7685e1e9bdf02a4f8d02bc33f623801f5898de70c9aa1",
+      "source": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22-win32-x64.zip",
+      "inside": "SDL3.dll",
+      "licence": "SDL3-LICENSE.txt",
+      "without": "PlayStation controllers are not seen, only those of XInput"
+    },
+    {
+      "file": "fsr/amd_fidelityfx_loader_dx12.dll",
+      "product": "AMD FidelityFX SDK",
+      "version": "2.4.0",
+      "size": 39184,
+      "sha256": "e2191d3c0828be45eb8affd4e3ec0378f2293adc345b772a7170edcf3b021ecb",
+      "source": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "inside": "Kits/FidelityFX/signedbin/amd_fidelityfx_loader_dx12.dll",
+      "licence": "AMD-FidelityFX-SDK-2.4.0-license.md",
+      "without": "no FSR: neither its upscaling nor its frame generation"
+    },
+    {
+      "file": "fsr/amd_fidelityfx_upscaler_dx12.dll",
+      "product": "AMD FidelityFX SDK",
+      "version": "2.4.0",
+      "size": 57664272,
+      "sha256": "aad4fccccb29084a655f9a4f9f613bd22c8c03fb4a0f8840148cc6543b4ccace",
+      "source": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "inside": "Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_dx12.dll",
+      "licence": "AMD-FidelityFX-SDK-2.4.0-license.md",
+      "without": "no FSR upscaling"
+    },
+    {
+      "file": "fsr/amd_fidelityfx_framegeneration_dx12.dll",
+      "product": "AMD FidelityFX SDK",
+      "version": "2.4.0",
+      "size": 29679376,
+      "sha256": "e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6",
+      "source": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "inside": "Kits/FidelityFX/signedbin/amd_fidelityfx_framegeneration_dx12.dll",
+      "licence": "AMD-FidelityFX-SDK-2.4.0-license.md",
+      "without": "no FSR frame generation"
+    },
+    {
+      "file": "xess/libxess.dll",
+      "product": "Intel XeSS SDK",
+      "version": "3.0.2",
+      "size": 77795704,
+      "sha256": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7",
+      "source": "https://github.com/intel/xess/releases/download/v3.0.2/XeSS_SDK_3.0.2.zip",
+      "inside": "bin/libxess.dll",
+      "licence": "Intel-XeSS.txt",
+      "without": "no XeSS upscaling"
+    },
+    {
+      "file": "xess/libxess_fg.dll",
+      "product": "Intel XeSS SDK",
+      "version": "3.0.2",
+      "size": 22957432,
+      "sha256": "ec5e0c65e075570c6ede72618bb666d0be0c2e10b2ea9762c0fe8cb8e375ab27",
+      "source": "https://github.com/intel/xess/releases/download/v3.0.2/XeSS_SDK_3.0.2.zip",
+      "inside": "bin/libxess_fg.dll",
+      "licence": "Intel-XeSS.txt",
+      "without": "no XeSS frame generation"
+    },
+    {
+      "file": "xess/libxell.dll",
+      "product": "Intel XeSS SDK",
+      "version": "3.0.2",
+      "size": 415368,
+      "sha256": "d2030dcd694fda8f2ec7e044b13e6db8f0b56d4ba9113a5efad334e3f3ded8c7",
+      "source": "https://github.com/intel/xess/releases/download/v3.0.2/XeSS_SDK_3.0.2.zip",
+      "inside": "bin/libxell.dll",
+      "licence": "Intel-XeSS.txt",
+      "without": "no XeSS frame generation"
+    }
+  ]
+}

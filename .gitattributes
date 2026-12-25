@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.rgba binary
+*.dxil binary
+*.bin binary
+# The Linux client is not part of the AMD edition: it stays out of the source ZIP of a release.
+launcher-linux export-ignore
+launcher/linux export-ignore

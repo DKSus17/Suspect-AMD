@@ -1,0 +1,99 @@
+VICTORY SUSPECT, EDICIÓN AMD
+============================
+(English: README.txt)
+
+Un motor y un launcher para Windows que ejecutan tu propia copia del juego en una tarjeta AMD Radeon. Gratis y de código
+abierto. No incluye archivos del juego.
+
+ES NUEVA Y NO SE HA PROBADO EN NINGUNA TARJETA AMD. No tenemos una Radeon para probarla. Puede que no arranque o que la imagen
+se vea mal. Si la pruebas, cuéntanos cómo te ha ido, bien o mal.
+
+Con una tarjeta NVIDIA, usa la edición NVIDIA. Es otro programa, y puedes tener los dos en el mismo PC.
+
+
+QUÉ NECESITAS
+-------------
+- Una AMD Radeon RX 6000, RX 7000 o RX 9000. Con una anterior, el launcher no arranca el juego.
+- Se recomienda AMD Software (Adrenalin) 26.12.1 o posterior.
+- Windows 10 u 11 de 64 bits y un procesador con AVX2.
+- Tu propia copia del juego, mejor en tu disco más rápido, y 10 GB libres para los shaders.
+- Unos 18 GB libres entre la RAM y el archivo de paginación. El launcher te avisa si hay menos.
+- Si el launcher dice que falta vcruntime140.dll o msvcp140.dll, instala esto de Microsoft y vuelve a abrirlo:
+  https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+
+INSTALAR
+--------
+1. Si lo has descargado todo en un ZIP, descomprímelo primero (clic derecho > "Extraer todo"). Deja todos los archivos en la
+   misma carpeta. No descomprimas el ZIP cuyo nombre empieza por VIctory-Suspect-Engine.
+2. Abre VIctory-Suspect-Launcher.exe. No está firmado, así que Windows puede mostrar un aviso azul. Para seguir: "Más
+   información" > "Ejecutar de todas formas". Si tu antivirus lo bloquea, no lo desactives: comprueba el archivo (mira COMPROBAR
+   LOS ARCHIVOS) y dínoslo.
+3. Ajustes > "Carpeta del juego": elige la que contiene game_scarlett_master.exe.
+4. Biblioteca > Versiones > "Descargar motor". Si el ZIP del motor está junto al launcher, usa ese y no descarga nada.
+   Comprueba que queda "En uso".
+5. Rendimiento > "Optimizar mi PC". Elige los ajustes para tu tarjeta y tu pantalla.
+6. Pulsa Jugar. En el primer arranque se crean los shaders y puede tardar media hora o más. No lo cierres: el juego se abre solo.
+
+
+EN EL JUEGO
+-----------
+- F9: monitor de rendimiento. Cada pulsación pasa a compacto, completo y apagado.
+- F10: ajustes, con una explicación de cada uno. Algunos esperan al próximo arranque, y el menú lo dice.
+- Insert: SUSPECT Menu, solo para el modo historia. En el mando, RB y cruceta izquierda. Lo que cambies con él se queda en tu
+  partida: haz antes una copia en Biblioteca > Partidas > "Hacer una copia". Puedes apagarlo en Mods.
+- La imagen: FSR está activado desde el principio y XeSS es la otra opción. La generación de fotogramas está en el mismo sitio.
+  Anti-Lag 2 está activado desde el principio y se detiene mientras funciona la generación de fotogramas.
+
+
+SI ALGO VA MAL
+--------------
+- El primer arranque parece atascado: puede tardar mucho. Déjalo abierto.
+- El juego hace algo raro: apaga SUSPECT Menu en Mods y prueba otra vez.
+- Se cierra después de cambiar un ajuste: Herramientas > Diagnóstico > "Ajustes avanzados" > "Recuperar ajustes estables". El
+  motor los guarda tras cinco minutos de juego sin cambios.
+- La última sesión terminó mal: en Jugar, pulsa "Arrancar una vez con ajustes suaves".
+- Hay tirones o falta memoria: cierra el navegador y otros programas antes de jugar.
+
+
+AVISAR DE UN FALLO
+------------------
+1. Herramientas > Diagnóstico > "Crear informe". Hace un ZIP y no envía nada: lo mandas tú. El launcher quita de él tu nombre de
+   usuario, el del equipo y tus carpetas.
+2. Cuenta qué hacías, tu tarjeta, tu versión de AMD Software y tu procesador. Si la imagen se ve mal, una foto o un vídeo ayuda
+   mucho.
+3. Escríbenos en Fluxer (https://fluxer.gg/yH120KAu).
+
+
+COMPROBAR LOS ARCHIVOS
+----------------------
+SHA256SUMS.txt tiene el SHA-256 de cada archivo. Abre PowerShell en la carpeta donde los tienes y escribe, por ejemplo:
+  Get-FileHash .\VIctory-Suspect-Launcher.exe
+El "Hash" que sale debe ser el de SHA256SUMS.txt. Da igual que las letras salgan en mayúsculas.
+
+
+QUITAR
+------
+Casi todo está en %LOCALAPPDATA%\VIctorySuspectAMD, también tus partidas y las copias que hiciste en Partidas.
+1. Si quieres conservar tus partidas, ve antes a Biblioteca > Almacenamiento > "Copias de seguridad" > "Hacer una copia" y
+   comprueba que el ZIP está en la carpeta que sale ahí (Documentos\VIctory Suspect AMD Backups, si no la cambiaste). Lleva las
+   partidas en uso, no las copias de Partidas. Tus mods están en la carpeta mods de VIctorySuspectAMD: copia fuera lo que quieras
+   guardar.
+2. Cierra el juego y el launcher.
+3. Borra esto: %LOCALAPPDATA%\VIctorySuspectAMD
+               %LOCALAPPDATA%\com.suspect.victory.amd.launcher
+               el launcher y sus accesos directos
+   Para llegar a las dos carpetas, escribe %LOCALAPPDATA% en la barra de direcciones del Explorador de archivos. Si moviste la
+   caché de shaders, está donde la pusiste.
+Tus capturas se quedan en Imágenes\VIctory Suspect Screenshots.
+
+Si también tienes la edición NVIDIA, no toques sus carpetas. Son las que no llevan AMD en el nombre: VIctorySuspect,
+com.suspect.victory.launcher y VIctory Suspect Backups.
+
+
+LICENCIA Y CRÉDITOS
+-------------------
+VIctory Suspect es software libre, con licencia GPL-3.0 o posterior. Parte de otros proyectos libres, nombrados en NOTICE.md.
+SUSPECT Menu es una versión modificada de VISE 0.9.5, de letilav0 (licencia MIT). Los créditos (NOTICE.md) y las licencias de
+otros están en el ZIP de licencias, y el código fuente va en su propio ZIP.
+No tiene relación con AMD, ni con quienes hacen o publican el juego, ni con Microsoft.

@@ -1,0 +1,45 @@
+name: Feature request / Proponer una mejora
+description: Something new, or something that could work better. / Algo nuevo, o algo que podría ir mejor.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the **AMD edition**: what only works on NVIDIA cards does not belong here.
+
+        Esta es la **edición AMD**: lo que solo funciona en tarjetas NVIDIA no va aquí.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Parte
+      options:
+        - Launcher and installation / Launcher e instalación
+        - Graphics and AMD Radeon settings / Gráficos y ajustes AMD Radeon
+        - Performance and benchmarks / Rendimiento y benchmarks
+        - F9 and F10 in the game / F9 y F10 en el juego
+        - Controls / Controles
+        - Mods, saved games and achievements / Mods, partidas y logros
+        - Languages / Idiomas
+        - Documents / Documentos
+        - Other / Otra
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? / ¿Qué quieres hacer?
+      description: And what gets in the way now. / Y qué te lo impide ahora.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you change? / ¿Qué cambiarías?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Examples or pictures / Ejemplos o imágenes
+      description: Without personal data, please. / Sin datos personales, por favor.

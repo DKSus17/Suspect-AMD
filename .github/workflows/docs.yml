@@ -1,0 +1,28 @@
+# Checks the documents. Started by hand only.
+name: Documentation
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Check links, images and headings
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I .github/ci/links.py
+      - name: Check spelling in the English documents
+        run: |
+          python3 -m venv "$RUNNER_TEMP/spelling"
+          "$RUNNER_TEMP/spelling/bin/python" -I -m pip install --only-binary=:all: --require-hashes --no-deps -r .github/ci/spelling.txt
+          # The guides in Spanish and the forms, in both languages, are left out.
+          "$RUNNER_TEMP/spelling/bin/codespell" --check-filenames --ignore-words-list=VISE,vise --skip='LEEME.md,docs/GUIA.md' *.md docs/*.md .github/PULL_REQUEST_TEMPLATE.md

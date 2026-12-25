@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Join the Fluxer community
+    url: https://fluxer.gg/yH120KAu
+    about: Questions and help with the setup. / Preguntas y ayuda para instalarlo.
+  - name: Report a security vulnerability privately
+    url: https://github.com/DKSus17/Suspect-AMD/security/advisories/new
+    about: Only the maintainers see it. / Solo lo ven los responsables.

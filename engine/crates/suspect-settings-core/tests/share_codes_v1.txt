@@ -1,0 +1,31 @@
+# Codes and what they say. Written with src/share/table.rs, whose first lines have the command.
+VR103Z | defaults | - | 0
+VR11JC | ps5_pro | - | 0
+VR103Z | series_x | - | 0
+VR130S | series_s | - | 0
+VR14Q6 | low_spec_8gb | - | 0
+VR156N | high_end_pc | - | 0
+VR165K | best_picture | - | 0
+VR17M0 | best_picture_10gb | - | 0
+VR18VY | best_picture_16gb | - | 0
+VR19AD | series-s-upscaled | - | 0
+VR1A9B | series-s | - | 0
+VR1BRR | 1080p-to-1440p | - | 0
+VR1CF7 | 1080p-upscaled | - | 0
+VR1DYM | native-1440p | - | 0
+VR1EXJ | series-x | - | 0
+VR1FC1 | ps5-pro | - | 0
+VR11DCZ | ps5_pro | suspect.ray_tracing=lite, raw_block.rt_directional_shadows=default, raw_block.rt_local_shadows=default, raw_block.rt_lod_light_shadows=default, raw_block.rt_dynamic_shadows=default, raw_block.bvh_quality=default | 0
+VR11D1P4GN | ps5_pro | suspect.ray_tracing=lite, raw_block.rt_directional_shadows=default, raw_block.rt_local_shadows=default, raw_block.rt_lod_light_shadows=default, raw_block.rt_dynamic_shadows=default, raw_block.bvh_quality=ultra | 0
+VR10ZTP5F | defaults | graphics.upscaler_mode=balanced, graphics.fg_multiplier=2x, suspect.ray_tracing=lite, graphics.motion_blur=off | 0
+VR10ZVADPV8T3 | defaults | graphics.upscaler_mode=balanced, graphics.fg_multiplier=2x, suspect.ray_tracing=lite, graphics.motion_blur=off, graphics.texture_detail=1 level down, graphics.vignette=off, graphics.depth_of_field=off, suspect.crowd_density=75%, suspect.traffic_density=75%, graphics.sharpening=0.3 | 0
+VR10368Y | defaults | suspect.monitor=compact | 0
+VR1018000FZZW33 | defaults | graphics.game.hud_scale=? | 0
+VR10W0JRGQ1 | defaults | graphics.upscaler_mode=balanced | 1
+VR10R540M | defaults | graphics.upscaler_mode=? | 1
+VR10J04PM1Q | no look | - | 1
+VR10KG1 | newer | - | 0
+VR1YW3 | newer | - | 0
+VR206S | newer | - | 0
+VR100JP | wrong | - | 0
+VR100007ZZZZZZG1 | wrong | - | 0

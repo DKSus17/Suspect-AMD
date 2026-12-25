@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0-beta",
+  "tag": "v1.0.0-beta",
+  "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/VIctory-Suspect-Engine-1.0.0-beta.zip",
+  "size": 146230579,
+  "sha256": "305065d1e25e11131d4704f8a8ef28b99b8197964a60fa60b698f3553891b556",
+  "exe_sha256": "e5dd0af450679328d2f0ae78756460f6edcb22d2a22d55a5d5a34f3400164e2f",
+  "shaders": "197d2697bb4c91947309f52f63debcfe5da8809f50c6abd9ea8d7da23e4a2434"
+}

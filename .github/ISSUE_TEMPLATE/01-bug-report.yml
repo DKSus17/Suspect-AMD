@@ -1,0 +1,77 @@
+name: Bug report / Avisar de un fallo
+description: It does not start, it closes, or something looks or works wrong. / No arranca, se cierra, o algo se ve o funciona mal.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the **AMD edition**. For a problem with an NVIDIA card, use the NVIDIA edition and its own repository. One problem per report, please.
+
+        Esta es la **edición AMD**. Si el problema es con una tarjeta NVIDIA, usa la edición NVIDIA y su propio repositorio. Un solo fallo en cada aviso, por favor.
+  - type: input
+    id: card
+    attributes:
+      label: AMD card / Tarjeta AMD
+      description: Tools > My PC says it. / La dice Herramientas > Mi PC.
+      placeholder: "Radeon RX 6700 XT, 12 GB"
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: AMD Software (Adrenalin) version / Versión de AMD Software (Adrenalin)
+      description: The same page says it, under Driver. / Está en la misma página, en Driver.
+      placeholder: "26.12.1"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Engine and launcher versions / Versiones del motor y del launcher
+      description: Library > Versions. / Biblioteca > Versiones.
+      placeholder: "Engine / Motor 1.0.0, launcher 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows, processor and memory / Windows, procesador y memoria
+      placeholder: "Windows 11, Ryzen 5 5600X, 16 GB"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What went wrong? / ¿Qué ha pasado?
+      description: What you expected and what happened, with the exact message if there was one. / Qué esperabas y qué ha pasado, con el mensaje exacto si lo había.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it / Cómo repetirlo
+      description: From the launcher or from a place in the game, and how often it happens. / Desde el launcher o desde un sitio del juego, y cada cuánto pasa.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings and mods / Ajustes y mods
+      placeholder: |
+        Resolution / Resolución:
+        Upscaler and frame generation / Escalador y generación de fotogramas:
+        Ray tracing / Trazado de rayos:
+        Mods:
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / Registro
+      description: |
+        Drag here the ZIP made by Tools > Diagnostics > Create report. The launcher takes your user name, your PC's name and your folders out of it. Do not attach memory dumps, saved games or game files.
+        Arrastra aquí el ZIP que hace Herramientas > Diagnóstico > Crear informe. El launcher quita tu nombre de usuario, el del equipo y tus carpetas. No adjuntes volcados de memoria, partidas ni archivos del juego.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Pictures or a video / Imágenes o un vídeo
+      description: They help a lot when the picture is wrong. / Ayudan mucho cuando la imagen se ve mal.

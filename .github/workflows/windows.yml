@@ -1,0 +1,86 @@
+# Builds the two programs and runs their tests. Started by hand only: it keeps and publishes nothing.
+name: Build and test
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.component }} build and tests
+    runs-on: windows-2025
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [engine, launcher]
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: always
+      RUST_BACKTRACE: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Windows toolchain
+        shell: pwsh
+        run: |
+          $rust = (Select-String -Path engine/rust-toolchain.toml -Pattern '^channel\s*=\s*"([0-9.]+)"').Matches.Groups[1].Value
+          if (-not $rust) { throw 'Missing Rust version' }
+          rustup toolchain install $rust --profile minimal --no-self-update
+          if ($LASTEXITCODE) { throw 'Toolchain installation failed' }
+          "RUSTUP_TOOLCHAIN=$rust" >> $env:GITHUB_ENV
+      # The build scripts never use the network: what they need has to be here before.
+      - name: Download the locked libraries
+        working-directory: ${{ matrix.component == 'engine' && 'engine' || 'launcher/src-tauri' }}
+        run: cargo fetch --locked
+      - name: Build engine with the Windows SDK
+        if: matrix.component == 'engine'
+        shell: pwsh
+        run: |
+          $sdk = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin\10.0.26100.0\x64'
+          $env:DXC = Join-Path $sdk 'dxc.exe'
+          if (!(Test-Path $env:DXC)) { throw 'Windows SDK 10.0.26100 DXC is missing' }
+          $env:PATH = "$sdk;$env:PATH"
+          "DXC=$env:DXC" >> $env:GITHUB_ENV
+          $sdk >> $env:GITHUB_PATH
+          ./scripts/build-engine.ps1
+      - name: Build Windows launcher
+        if: matrix.component == 'launcher'
+        shell: pwsh
+        run: ./scripts/build-launcher.ps1
+      - name: Test the scripts
+        if: matrix.component == 'engine'
+        shell: pwsh
+        run: |
+          python -I -B -m unittest discover -s .github/ci -p 'test_*.py' -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B -m unittest discover -s mantenimiento -p 'test_*.py' -v
+      # The runner has no graphics card: Microsoft's software one is used.
+      - name: Install pinned Direct3D runtimes for headless tests
+        if: matrix.component == 'engine'
+        shell: pwsh
+        run: ./.github/ci/windows-graphics.ps1
+      - name: Run locked workspace tests
+        if: ${{ !cancelled() && env.RUSTUP_TOOLCHAIN != '' }}
+        working-directory: ${{ matrix.component == 'engine' && 'engine' || 'launcher/src-tauri' }}
+        # Windows Shell expands 8.3 profile aliases in shortcut targets. Keep
+        # test paths outside the abbreviated user profile for consistent results.
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+          PYTHONIOENCODING: utf-8
+        shell: pwsh
+        run: |
+          if ('${{ matrix.component }}' -eq 'engine') {
+            python -E -s -B -X utf8 ../.github/ci/engine_tests.py
+          } else {
+            python -E -s -B -X utf8 ../../.github/ci/workspace_tests.py
+          }
+          exit $LASTEXITCODE
