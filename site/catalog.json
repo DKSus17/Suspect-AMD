@@ -1,0 +1,67 @@
+{
+  "updated": "2026-12-25T16:51:48+00:00",
+  "downloads": 10,
+  "stars": 0,
+  "releases": [
+    {
+      "tag": "v1.0.0-beta",
+      "published": "2026-12-25T16:41:28Z",
+      "files": [
+        {
+          "name": "LEEME.txt",
+          "size": 5757,
+          "sha": "408ff06e4f12be9d8ce2f594462cd4eda6e04589c55b34fe6fdf67591c43a1a8",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/LEEME.txt"
+        },
+        {
+          "name": "README.txt",
+          "size": 5500,
+          "sha": "ce755adbcfc3b1565bbce515e6e3c65609c16dbddc167e2e1d943c9a96408ae5",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/README.txt"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 724,
+          "sha": "58da7cb787fd9ddf036270115c4fb3839cf9bba77a4f9d8f9faf9385509d4230",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/SHA256SUMS.txt"
+        },
+        {
+          "name": "stable.json",
+          "size": 940,
+          "sha": "39106acc658849510e5c0663ad82d642f0f36e2d70bc51d27e1f70fe0c1786e2",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/stable.json"
+        },
+        {
+          "name": "stable.json.sig",
+          "size": 129,
+          "sha": "ef405a533d43755b4c864300a2d89f9cd91cd4319cc25f52b5aafa368ce44999",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/stable.json.sig"
+        },
+        {
+          "name": "VIctory-Suspect-Engine-1.0.0-beta.zip",
+          "size": 146230579,
+          "sha": "305065d1e25e11131d4704f8a8ef28b99b8197964a60fa60b698f3553891b556",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/VIctory-Suspect-Engine-1.0.0-beta.zip"
+        },
+        {
+          "name": "VIctory-Suspect-Launcher.exe",
+          "size": 41905664,
+          "sha": "e0c464e0a99e8254fec4c292800c2e1170f60eb3b527d6e854080235ba62cece",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/VIctory-Suspect-Launcher.exe"
+        },
+        {
+          "name": "VIctory-Suspect-v1.0.0-beta-licenses.zip",
+          "size": 383861,
+          "sha": "084c13d18ee6de5e95a2e1c3f31fbc6acb4224523057a819daaf32f98feb65db",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/VIctory-Suspect-v1.0.0-beta-licenses.zip"
+        },
+        {
+          "name": "VIctory-Suspect-v1.0.0-beta-source.zip",
+          "size": 27103448,
+          "sha": "f5bb6f71797e1e36975d595cb60863c21f44b887713db42a0da1f4018fbde9b2",
+          "url": "https://github.com/DKSus17/Suspect-AMD/releases/download/v1.0.0-beta/VIctory-Suspect-v1.0.0-beta-source.zip"
+        }
+      ]
+    }
+  ]
+}

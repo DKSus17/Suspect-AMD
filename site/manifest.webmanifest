@@ -1,0 +1,22 @@
+{
+  "name": "VIctory Suspect",
+  "short_name": "Suspect",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "lang": "en",
+  "background_color": "#090b0d",
+  "theme_color": "#090b0d",
+  "icons": [
+    {
+      "src": "assets/logo-mark.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/v1/suspect.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
