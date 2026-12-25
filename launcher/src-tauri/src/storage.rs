@@ -472,33 +472,51 @@ mod tests {
     }
 
     /// The game, opened meanwhile, has written `v2` and takes the files of `v1` away, whose turn is still to come.
+    /// On a busy PC it may get there when everything is read: that backup is made, and is whole.
     #[test]
     fn a_backup_that_lost_a_save_on_the_way_is_not_made() {
-        let private = scratch("changing");
-        game(&private, "story");
-        let c = title_dir(&private).join("saves").join("0009000000000001").join("svc").join("SARC0015~f3ad35e1a05a7da0");
-        put(&c.join("v1").join("0"), "whole");
-        // Read before `v1`, and long enough for the game to get there.
-        for n in 0..400 {
-            put(&c.join("v9").join(n.to_string()), &n.to_string().repeat(500));
-        }
-        let backups = private.join("backups");
-        let made = std::thread::scope(|s| {
-            s.spawn(|| {
-                let began = std::time::Instant::now();
-                let part = || std::fs::read_dir(&backups).into_iter().flatten().flatten().find_map(|e| std::fs::metadata(e.path()).ok()).map_or(0, |m| m.len());
-                while part() < 5_000 && began.elapsed().as_secs() < 20 {
-                    std::thread::yield_now();
-                }
-                put(&c.join("v2").join("0"), "newer");
-                std::fs::remove_file(c.join("v1").join("0")).unwrap();
+        let lost = (0..10).any(|round| {
+            let private = scratch(&format!("changing-{round}"));
+            game(&private, "story");
+            let c = title_dir(&private).join("saves").join("0009000000000001").join("svc").join("SARC0015~f3ad35e1a05a7da0");
+            put(&c.join("v1").join("0"), "whole");
+            // Read before `v1`, and long enough for the game to get there.
+            for n in 0..400 {
+                put(&c.join("v9").join(n.to_string()), &n.to_string().repeat(500));
+            }
+            let backups = private.join("backups");
+            let made = std::thread::scope(|s| {
+                s.spawn(|| {
+                    let began = std::time::Instant::now();
+                    let part = || std::fs::read_dir(&backups).into_iter().flatten().flatten().find_map(|e| std::fs::metadata(e.path()).ok()).map_or(0, |m| m.len());
+                    while part() < 5_000 && began.elapsed().as_secs() < 20 {
+                        std::thread::yield_now();
+                    }
+                    put(&c.join("v2").join("0"), "newer");
+                    std::fs::remove_file(c.join("v1").join("0")).unwrap();
+                });
+                backup(&private, &backups, "")
             });
-            backup(&private, &backups, "")
+            let lost = match &made {
+                Err(why) => {
+                    // `v1` went between the look at its folder and the reading, or before that look.
+                    assert!(why.ends_with("the saved games were changing") || why.contains("(os error 2)"), "{why}");
+                    assert_eq!(std::fs::read_dir(&backups).unwrap().count(), 0, "and nothing looks like one");
+                    assert!(backup(&private, &backups, "").unwrap().is_some());
+                    why.ends_with("the saved games were changing")
+                }
+                Ok(zip) => {
+                    let mut zip = zip::ZipArchive::new(std::fs::File::open(zip.as_ref().unwrap()).unwrap()).unwrap();
+                    let v1 = zip.file_names().find(|n| n.ends_with("/v1/0")).expect("v1 is not in it").to_owned();
+                    assert_eq!(std::io::read_to_string(zip.by_name(&v1).unwrap()).unwrap(), "whole");
+                    assert_eq!(zip.file_names().filter(|n| n.contains("/v9/") && !n.ends_with('/')).count(), 400);
+                    false
+                }
+            };
+            let _ = std::fs::remove_dir_all(&private);
+            lost
         });
-        assert!(made.as_ref().is_err_and(|e| e.ends_with("the saved games were changing")), "{made:?}");
-        assert_eq!(std::fs::read_dir(&backups).unwrap().count(), 0, "and nothing looks like one");
-        assert!(backup(&private, &backups, "").unwrap().is_some());
-        let _ = std::fs::remove_dir_all(&private);
+        assert!(lost, "the game never got there in time");
     }
 
     #[test]
