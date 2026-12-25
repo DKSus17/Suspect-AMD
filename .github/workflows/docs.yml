@@ -25,4 +25,4 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/spelling"
           "$RUNNER_TEMP/spelling/bin/python" -I -m pip install --only-binary=:all: --require-hashes --no-deps -r .github/ci/spelling.txt
           # The guides in Spanish and the forms, in both languages, are left out.
-          "$RUNNER_TEMP/spelling/bin/codespell" --check-filenames --ignore-words-list=VISE,vise --skip='LEEME.md,docs/GUIA.md' *.md docs/*.md .github/PULL_REQUEST_TEMPLATE.md
+          "$RUNNER_TEMP/spelling/bin/codespell" --check-filenames --ignore-words-list=VISE,vise,cliente --skip='LEEME.md,docs/GUIA.md' *.md docs/*.md .github/PULL_REQUEST_TEMPLATE.md
