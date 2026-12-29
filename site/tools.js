@@ -30,6 +30,7 @@ function make(tag, text, cls) {
 function link(text, href, cls) {
   const a = make("a", text, cls);
   a.href = href;
+  a.relList.add("noreferrer");
   return a;
 }
 async function copyText(button, value) {
